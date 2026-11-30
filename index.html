@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parth Sarnobat | AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060813;--panel:#0d1124;--line:#222a4d;--tx:#e8ecff;--mut:#8f99c4;--cy:#58e0ff;--vi:#8b5cff;--co:#ff5c8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;margin:0;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;justify-content:center;padding:12px 16px;background:rgba(6,8,19,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{text-decoration:none;color:var(--mut);padding:6px 14px;border-radius:99px;font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--tx);background:var(--panel)}
+section{max-width:1100px;margin:0 auto;padding:90px 20px 20px}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:10px}
+.sub{color:var(--mut);max-width:60ch;margin:0 0 28px}
+#hero{position:relative;min-height:92vh;display:flex;align-items:center;max-width:none;padding:60px 20px;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;max-width:1100px;margin:0 auto;width:100%}
+.hin h1{font-size:clamp(40px,9vw,104px);letter-spacing:-.03em;background:linear-gradient(100deg,#fff 20%,var(--cy) 55%,var(--vi) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:500 clamp(16px,2.4vw,24px) Unbounded,sans-serif;color:var(--cy);margin:18px 0 8px;min-height:1.6em}
+.role::after{content:"";display:inline-block;width:10px;height:1.1em;background:var(--co);margin-left:6px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--mut);font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:var(--panel);transition:.2s}
+.btn:hover{border-color:var(--cy);transform:translateY(-2px)}
+.btn.p{background:linear-gradient(100deg,var(--vi),var(--cy));color:#050711;border:0}
+.tabs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:600 14px Manrope;cursor:pointer;transition:.2s}
+.tab[aria-selected=true]{color:#050711;background:var(--cy);border-color:var(--cy);box-shadow:0 0 24px rgba(88,224,255,.35)}
+.rail{position:relative}
+.row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-color:var(--vi) var(--panel)}
+.arr{position:absolute;top:42%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(13,17,36,.9);color:var(--tx);font-size:20px;cursor:pointer}
+.arr:hover{border-color:var(--cy)}
+.arr.l{left:-14px}.arr.r{right:-14px}
+.card{flex:none;width:300px;height:380px;scroll-snap-align:start;perspective:1000px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1px solid var(--line);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.card:hover .f{border-color:var(--vi)}
+.b{transform:rotateY(180deg);padding:22px;gap:10px;border-color:var(--cy)}
+.cv{height:190px;flex:none}
+.cv svg{display:block;width:100%;height:100%}
+.fb{padding:16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fb h3{font-size:17px}
+.fb p{margin:0;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(139,92,255,.16);color:#c9b8ff}
+.hint{font-size:12px;color:var(--cy)}
+.b h3{font-size:16px;color:var(--cy)}
+.b ul{margin:0;padding-left:18px;font-size:14px;color:#cfd6f5}
+.b li{margin-bottom:6px}
+.lk{margin-top:auto;display:flex;gap:10px}
+.lk a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:10px;background:var(--cy);color:#050711;text-decoration:none}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:22px}
+.kc{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(160deg,var(--panel),#0a0d1c)}
+.kc b{display:block;font:700 40px Unbounded;color:var(--cy)}
+.kc:nth-child(2) b{color:#ffb86b}.kc:nth-child(3) b{color:var(--co)}
+.kc span{color:var(--mut);font-size:14px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px;display:grid;gap:26px}
+.tl article{position:relative}
+.tl article::before{content:"";position:absolute;left:-32px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cy)}
+.tl h3{font-size:18px}
+.tl .d{color:var(--co);font-size:13px;font-weight:700}
+.tl ul{margin:8px 0 0;padding-left:18px;color:#cfd6f5}
+.sk{display:flex;flex-wrap:wrap;gap:10px}
+.sk .chip{font-size:14px;padding:8px 16px;border:1px solid var(--line);background:var(--panel);color:var(--tx)}
+.sk .chip:hover{border-color:var(--cy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.arr{display:none}section{padding-top:70px}}
+footer{max-width:1100px;margin:60px auto 0;padding:40px 20px 50px;border-top:1px solid var(--line);color:var(--mut)}
+footer h2{color:var(--tx)}
+.big{font:700 clamp(18px,3.4vw,30px) Unbounded;text-decoration:none;color:var(--cy);word-break:break-all}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a href="#hero">Home</a><a href="#projects">Projects</a><a href="#kaggle">Kaggle</a><a href="#writing">Writing</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+<section id="hero">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="hin">
+<h1>Parth<br>Sarnobat</h1>
+<div class="role" id="role" aria-live="off"></div>
+<p class="lead">I build AI agents, RAG pipelines and LLM systems that go beyond tutorials. Kaggle Notebooks Expert, researcher, and holder of two copyrighted algorithms.</p>
+<div class="btns"><a class="btn p" href="#projects">Explore projects</a><a class="btn" href="#kaggle">Kaggle profile</a><a class="btn" href="https://github.com/ParthSarnobat" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p class="sub">Pick a category, scroll sideways, and tap any card to flip it for details.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="rail"><button class="arr l" aria-label="Scroll left">&#8249;</button><div class="row" id="row"></div><button class="arr r" aria-label="Scroll right">&#8250;</button></div>
+</section>
+
+<section id="kaggle">
+<h2>Kaggle</h2>
+<p class="sub">Competing in ML and data science challenges, and sharing the work as notebooks.</p>
+<div class="k">
+<div class="kc"><b id="kt">Expert</b><span>Kaggle Notebooks tier</span></div>
+<div class="kc"><b id="kr">#1,218</b><span id="krs">Current Notebooks rank of 56,948</span></div>
+<div class="kc"><b id="kh">#1,197</b><span>Highest rank ever</span></div>
+<div class="kc"><b id="km">8</b><span>Kaggle medals</span></div>
+</div>
+<p id="kupd" style="margin:-6px 0 22px;font-size:13px;color:var(--mut)">Stats refresh automatically every day.</p>
+<div class="kc"><h3 style="font-size:18px;margin-bottom:8px">LegacyLens AI: The Autonomous Code Archeologist</h3><span>Agents Intensive Capstone, Nov 2025. A multi-agent system that reverse-engineers and documents legacy GitHub repositories, cutting developer cognitive load by up to 75%.</span>
+<div class="btns"><a class="btn p" href="https://www.kaggle.com/parthsarnobat" target="_blank" rel="noopener">Open Kaggle profile</a><a class="btn" href="https://github.com/ParthSarnobat/LegacyLens-AI" target="_blank" rel="noopener">LegacyLens on GitHub</a></div></div>
+</section>
+
+<section id="writing">
+<h2>Writing</h2>
+<p class="sub">Sharing what I build and why it matters.</p>
+<div class="kc"><span class="d" style="color:var(--co);font-size:13px;font-weight:700">DEV Community · July 2026</span><h3 style="font-size:20px;margin:8px 0">Synapse: Turning the Web You Read Into Memory Your AI Agents Can Use</h3><span>How a one-click Chrome extension turns articles, PDFs, Google Docs and YouTube transcripts into a project-scoped Cognee knowledge graph, so coding agents start with the context you already built instead of from zero.</span><div class="btns"><a class="btn p" href="https://dev.to/parthsarnobat/synapse-turning-the-web-you-read-into-memory-your-ai-agents-can-use-jm1" target="_blank" rel="noopener">Read on DEV</a></div></div>
+</section>
+
+<section id="journey">
+<div class="two">
+<div><h2>Research</h2><p class="sub">Where the work started.</p>
+<div class="tl"><article><span class="d">Aug 2024 – Aug 2025</span><h3>Research Intern, Shivaji University</h3><span style="color:var(--mut)">Nanoscience Department, Kolhapur</span>
+<ul><li>Applied time series analysis and change point detection to material science data.</li><li>Built a RAG system for research papers that improved efficiency by up to 50%.</li><li>Copyright L-125675/2025: AutoText Scientific Insight Extraction System.</li><li>Copyright LD-20250168814: Hysteresis Change Point Detection Algorithm.</li></ul></article></div></div>
+<div><h2>Learning</h2><p class="sub">Education, publication and leadership.</p>
+<div class="tl">
+<article><span class="d">2025</span><h3>B.Tech, Computer Science (AIML)</h3><span style="color:var(--mut)">KIT's College of Engineering, Kolhapur. CGPA 8.49</span></article>
+<article><span class="d">2024</span><h3>Amazon ML Challenge 2024</h3><span style="color:var(--mut)">Ranked 277 of 2,430 teams globally (Top 12%) on a large-scale product categorization problem.</span></article>
+<article><span class="d">July 2024</span><h3>Published research paper</h3><span style="color:var(--mut)">Managing Spam Images on Android: An Approach Utilizing Machine Learning and NLP</span></article>
+<article><span class="d">Oct 2023 – Oct 2024</span><h3>President, Student Developers Club</h3><span style="color:var(--mut)">Led 30 members running workshops on web, Android, AIML and Git.</span></article>
+<article><span class="d">2024</span><h3>Deep Learning Specialization</h3><span style="color:var(--mut)">Coursera, taught by Andrew Ng</span></article>
+</div></div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2><p class="sub">The toolkit behind the projects.</p>
+<div class="sk" id="sk"></div>
+</section>
+
+<footer id="contact">
+<h2>Let's build something</h2>
+<p class="sub">Open to AI/ML roles at teams building real-world AI systems.</p>
+<a class="big" href="mailto:sarnobatparth0506@gmail.com">sarnobatparth0506@gmail.com</a>
+<div class="btns"><a class="btn" href="https://www.linkedin.com/in/parth-sarnobat" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ParthSarnobat" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.kaggle.com/parthsarnobat" target="_blank" rel="noopener">Kaggle</a></div>
+</footer>
+
+<script>
+const P=[
+{t:"KaggleMind",c:"agentic",m:"kmind",h:190,d:"Multi-agent LLM co-pilot for ML competitions.",tags:["LangChain","Gemini","Streamlit"],b:["Research agent builds a ground-truth dossier from a competition URL.","Strategy war room drafts CV and feature plans with live Mermaid flowcharts.","Code co-pilot flags where your notebook drifts from the plan."],g:"https://github.com/ParthSarnobat/KaggleMind"},
+{t:"Synapse",c:"agentic",m:"synapse",h:300,d:"Chrome extension that turns reading into agent memory.",tags:["Chrome Extension","Cognee","Knowledge Graph"],b:["One click turns articles, PDFs, Google Docs and YouTube transcripts into structured memory.","Each project gets its own isolated Cognee knowledge graph.","Chat in Fast or Deep mode over what you saved, with a background queue for uploads.","Gives coding agents context to start from instead of zero."],g:"https://dev.to/parthsarnobat/synapse-turning-the-web-you-read-into-memory-your-ai-agents-can-use-jm1",l:"Read the write-up"},
+{t:"LegacyLens AI",c:"agentic",m:"lens",h:265,d:"Autonomous code archeologist for legacy repos.",tags:["Multi-agent","Python","Kaggle Capstone"],b:["Analyzes repositories, audits logic and flags security risks with no human in the loop.","Cuts developer cognitive load by up to 75%."],g:"https://github.com/ParthSarnobat/LegacyLens-AI"},
+{t:"Research Paper RAG",c:"genai",m:"rag",h:320,d:"Structured insight extraction from research papers.",tags:["RAG","ChromaDB","Gemini","Ollama"],b:["Dynamic schema extraction with runtime Pydantic models.","Citation-linked answers and multi-user chat history in MongoDB.","Streamlit UI with PDF upload and schema CRUD; cuts manual processing by 40%."],g:"https://github.com/ParthSarnobat?tab=repositories"},
+{t:"AutoText Insight System",c:"genai",m:"extract",h:35,d:"Copyrighted pipeline that reads papers for you.",tags:["NLP","LLM summarization","Copyright L-125675/2025"],b:["Extracts experimental observations and parameter values from research papers.","Built during research at Shivaji University."],g:"https://github.com/ParthSarnobat?tab=repositories"},
+{t:"Gen-AI Notebooks",c:"genai",m:"nb",h:210,d:"A growing collection of GenAI experiments.",tags:["Notebooks","LLMs","Python"],b:["Hands-on notebooks exploring generative AI techniques."],g:"https://github.com/ParthSarnobat/Gen-AI-notebooks"},
+{t:"Hysteresis Change Point",c:"data",m:"loop",h:160,d:"Copyrighted algorithm for material science data.",tags:["Time series","Change point","Copyright LD-20250168814"],b:["Detects critical hysteresis transition points in experimental datasets automatically."],g:"https://github.com/ParthSarnobat?tab=repositories"},
+{t:"Ethanol Community Dashboard",c:"data",m:"mol",h:140,d:"Interactive dashboard for the ethanol community dataset.",tags:["Streamlit","Plotly","Firebase"],b:["Plotly charts with date filters and Streamlit widgets.","Firebase Firestore for storing project data and config.","Deployed live on Streamlit."],g:"https://github.com/ParthSarnobat/ethanol-community-dashboard"},
+{t:"Cancer Prediction App",c:"data",m:"cell",h:340,d:"Streamlit app for cancer prediction.",tags:["Streamlit","scikit-learn"],b:["Interactive ML prediction app built with Streamlit."],g:"https://github.com/ParthSarnobat/Streamlit-cancer-prediction"}
+];
+const T=[["all","All"],["genai","GenAI"],["agentic","Agentic AI"],["data","Data & ML"]];
+function cover(m,h){const a=`hsl(${h} 90% 58%)`,b=`hsl(${(h+70)%360} 90% 42%)`,W='stroke="#fff"';
+const L=(x1,y1,x2,y2,o=.6,w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${W} stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round"/>`;
+const C=(x,y,r,f="#fff",o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" fill-opacity="${o}"/>`;
+const R=(x,y,w,hh,o=.55,r=4,f="#fff")=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="${f}" fill-opacity="${o}"/>`;
+const T=(x,y,t,sz,f="#fff",ex="")=>`<text x="${x}" y="${y}" font-size="${sz}" font-family="Unbounded,Arial,sans-serif" font-weight="800" fill="${f}" text-anchor="middle" ${ex}>${t}</text>`;
+let s="";for(let i=0;i<=300;i+=30)s+=L(i,0,i,190,.07,1);for(let i=0;i<=190;i+=30)s+=L(0,i,300,i,.07,1);
+if(m==="kmind"){s+=`<ellipse cx="120" cy="92" rx="55" ry="62" fill="#fff" fill-opacity=".08" ${W} stroke-opacity=".75" stroke-width="3"/><ellipse cx="180" cy="92" rx="55" ry="62" fill="#fff" fill-opacity=".08" ${W} stroke-opacity=".75" stroke-width="3"/>`;
+const n=[[95,55],[130,38],[85,100],[115,145],[205,55],[170,38],[215,105],[185,145]];n.forEach((p,i)=>{if(i%4<3)s+=L(p[0],p[1],n[i+1][0],n[i+1][1],.5)});n.forEach(p=>s+=C(p[0],p[1],5));
+s+=T(150,130,"K",104,"#20beff",'stroke="#060813" stroke-width="5" paint-order="stroke"')}
+else if(m==="synapse"){s+=`<rect x="30" y="38" width="130" height="104" rx="10" fill="#060813" fill-opacity=".55" ${W} stroke-width="3"/>`+C(46,51,3.5,"#ff5c8a")+C(58,51,3.5,"#ffb86b")+C(70,51,3.5,"#58e0ff")+R(46,68,98,8)+R(46,84,74,8)+R(46,100,90,8)+R(46,116,58,8,.35);
+s+=L(168,92,204,92,.95,4)+`<path d="M198 82 L210 92 L198 102" fill="none" ${W} stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+[[250,38],[282,70],[282,118],[246,150]].forEach(p=>{s+=L(250,92,p[0],p[1],.6,2.5)+C(p[0],p[1],7)});s+=C(250,92,14,"#060813")+`<circle cx="250" cy="92" r="14" fill="none" ${W} stroke-width="4"/>`}
+else if(m==="lens"){[[30,45,70],[40,62,100],[40,79,60],[30,96,90],[40,113,80],[40,130,50]].forEach(q=>s+=R(q[0],q[1],q[2],8,.4));
+s+=L(228,130,264,166,.95,12)+`<circle cx="190" cy="92" r="52" fill="#060813" fill-opacity=".55" ${W} stroke-width="8"/>`+T(190,104,"&lt;/&gt;",34)}
+else if(m==="rag"){s+=`<rect x="26" y="40" width="76" height="106" rx="8" fill="#fff" fill-opacity=".15" ${W} stroke-width="3"/>`+R(38,56,52,7)+R(38,72,40,7)+R(38,88,52,7)+R(38,104,34,7)+R(38,120,48,7);
+s+=`<circle cx="146" cy="88" r="22" fill="none" ${W} stroke-width="6"/>`+L(162,104,178,122,.95,8)+L(104,88,122,88,.6,3);
+s+=`<path d="M206 50 h62 a10 10 0 0 1 10 10 v46 a10 10 0 0 1 -10 10 h-40 l-16 16 v-16 h-6 a10 10 0 0 1 -10 -10 v-46 a10 10 0 0 1 10 -10 z" fill="#fff" fill-opacity=".18" ${W} stroke-width="3"/>`+R(210,66,54,7)+R(210,82,38,7)+R(210,98,46,7)}
+else if(m==="extract"){s+=`<rect x="26" y="36" width="84" height="116" rx="8" fill="#fff" fill-opacity=".15" ${W} stroke-width="3"/>`;
+[56,72,88,104,120].forEach((y,i)=>s+=i%2?R(38,y,56,8,.95,4,"#ffb86b"):R(38,y,44,8,.5));
+s+=L(120,94,160,94,.95,4)+`<path d="M154 84 L166 94 L154 104" fill="none" ${W} stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+[50,84,118].forEach(y=>s+=R(176,y,100,24,.2,8)+R(184,y+8,28,8,.95,4,"#ffb86b")+R(220,y+8,46,8,.6))}
+else if(m==="nb"){s+=`<rect x="86" y="24" width="128" height="142" rx="12" fill="#fff" fill-opacity=".16" ${W} stroke-width="3"/>`;
+for(let y=44;y<=150;y+=21)s+=`<circle cx="86" cy="${y}" r="6" fill="#060813" ${W} stroke-width="3"/>`;
+s+=R(106,44,84,7)+R(106,60,60,7)+R(106,80,92,32,.25,6)+R(106,124,70,7)+R(106,140,48,7,.35);
+s+=`<path d="M244 28 L250 50 L272 56 L250 62 L244 84 L238 62 L216 56 L238 50 Z" fill="#fff"/><path d="M262 108 L265 118 L276 122 L265 126 L262 136 L259 126 L248 122 L259 118 Z" fill="#fff" fill-opacity=".8"/>`}
+else if(m==="loop"){s+=L(36,95,272,95,.5,2)+L(150,22,150,168,.5,2)+`<path d="M60 140 C150 140 200 110 240 50 C170 70 100 90 60 140 Z" fill="#fff" fill-opacity=".12" ${W} stroke-width="5" stroke-linejoin="round"/>`+C(200,98,16,"#ff5c8a",.3)+`<circle cx="200" cy="98" r="9" fill="#ff5c8a" stroke="#fff" stroke-width="3"/>`}
+else if(m==="mol"){s+=R(220,130,14,40,.25)+R(240,110,14,60,.35)+R(260,90,14,80,.45);
+s+=L(60,130,110,100,.9,5)+L(110,100,160,130,.9,5)+L(160,130,200,104,.9,5)+L(110,100,110,62,.9,5)+L(60,130,32,112,.9,5)+C(60,130,9)+C(110,100,9)+C(32,112,7,"#fff",.7);
+s+=C(160,130,17,"#ff5c8a")+T(160,137,"O",18,"#060813")+C(200,104,12)+T(200,109,"H",13,"#060813")+C(110,52,12)+T(110,57,"H",13,"#060813")}
+else if(m==="cell"){s+=C(70,58,26,"#fff",.18)+C(108,46,19,"#fff",.18)+C(98,82,21,"#fff",.18)+C(70,58,9,"#ff5c8a")+C(108,46,6)+C(98,82,7);
+s+=`<polyline points="20,140 90,140 110,104 130,172 152,118 172,140 280,140" fill="none" ${W} stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`}
+return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cover art"><defs><linearGradient id="g${h}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}" stop-opacity=".9"/><stop offset="1" stop-color="${b}" stop-opacity=".9"/></linearGradient></defs><rect width="300" height="190" fill="#0d1124"/><rect width="300" height="190" fill="url(#g${h})"/>${s}</svg>`}
+const tabs=document.getElementById("tabs"),row=document.getElementById("row");
+function render(f){row.innerHTML=P.filter(p=>f==="all"||p.c===f).map(p=>`<button class="card" aria-label="${p.t}. Tap to flip"><div class="in"><div class="f"><div class="cv">${cover(p.m,p.h)}</div><div class="fb"><h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.tags.map(x=>`<span class="chip">${x}</span>`).join("")}</div></div></div><div class="b"><h3>${p.t}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="lk"><a href="${p.g}" target="_blank" rel="noopener">${p.l||"View on GitHub"}</a></div></div></div></button>`).join("");row.scrollLeft=0;
+row.querySelectorAll(".card").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;c.classList.toggle("flip")}))}
+tabs.innerHTML=T.map((t,i)=>`<button class="tab" role="tab" data-f="${t[0]}" aria-selected="${i==0}">${t[1]}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));render(b.dataset.f)});
+document.querySelector(".arr.l").onclick=()=>row.scrollBy({left:-320,behavior:"smooth"});
+document.querySelector(".arr.r").onclick=()=>row.scrollBy({left:320,behavior:"smooth"});
+render("all");
+document.getElementById("sk").innerHTML=["Python","SQL","RAG","LLMs","LangChain","LangGraph","LlamaIndex","ChromaDB","FAISS","Agentic AI","PyTorch","TensorFlow","Keras","Scikit-Learn","Pandas","NumPy","FastAPI","Flask","Streamlit","Docker","Git","Hugging Face Spaces","Figma"].map(x=>`<span class="chip">${x}</span>`).join("");
+// live kaggle stats (kaggle-stats.json is refreshed daily by a GitHub Action)
+(async()=>{try{const r=await fetch("kaggle-stats.json",{cache:"no-store"});if(!r.ok)return;const d=await r.json(),$=i=>document.getElementById(i),f=n=>Number(n).toLocaleString("en-US");
+if(d.tier)$("kt").textContent=d.tier;
+if(d.current_rank){$("kr").textContent="#"+f(d.current_rank);$("krs").textContent="Current Notebooks rank"+(d.total_users?" of "+f(d.total_users):"")}
+if(d.highest_rank)$("kh").textContent="#"+f(d.highest_rank);
+if(d.medals!=null)$("km").textContent=d.medals;
+if(d.updated)$("kupd").textContent="Stats refresh daily. Last updated "+new Date(d.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){}})();
+// typing roles
+const R=["AI Agent Builder","Multi-Agent LLM Systems","RAG & GenAI Engineer","Kaggle Notebooks Expert"],re=document.getElementById("role"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(rm){re.textContent=R[0]}else{let i=0,j=0,d=0;(function tick(){const w=R[i];j+=d?-1:1;re.textContent=w.slice(0,j);let t=d?35:70;if(!d&&j===w.length){d=1;t=1400}else if(d&&j===0){d=0;i=(i+1)%R.length;t=300}setTimeout(tick,t)})()}
+// neural field
+const cv=document.getElementById("fx"),x=cv.getContext("2d");let W,H,N=[],M={x:-999,y:-999};
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;N=Array.from({length:Math.min(110,Math.floor(W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+function draw(){x.clearRect(0,0,W,H);for(const p of N){if(!rm){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-M.x,dy=p.y-M.y,q=dx*dx+dy*dy;if(q<14400&&!rm){p.x+=dx/40;p.y+=dy/40}}
+for(let i=0;i<N.length;i++){for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<130){x.strokeStyle=`rgba(88,224,255,${.28*(1-dd/130)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+x.fillStyle=i%7?"#58e0ff":"#ff5c8a";x.beginPath();x.arc(N[i].x,N[i].y,i%7?1.8:2.8,0,7);x.fill()}
+if(!rm)requestAnimationFrame(draw)}
+size();draw();addEventListener("resize",()=>{size();if(rm)draw()});
+cv.parentElement.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top});
+</script>
+</body>
+</html>
