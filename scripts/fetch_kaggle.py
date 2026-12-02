@@ -37,7 +37,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 
 
 def fetch_text():
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import sync_playwright # type: ignore
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
         ctx = b.new_context(viewport={"width": 1280, "height": 1800}, locale="en-US",
