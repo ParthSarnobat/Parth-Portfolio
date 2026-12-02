@@ -32,19 +32,45 @@ def parse(text):
             "total_users": num(r.group(2)), "highest_rank": num(h.group(1))}
 
 
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+
 def fetch_text():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": 1280, "height": 1800},
-                        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-        pg.goto(URL, wait_until="domcontentloaded", timeout=60000)
-        pg.wait_for_selector("text=Kaggle Achievements", timeout=45000)
-        pg.wait_for_timeout(3000)
-        text = pg.inner_text("body")
-        b.close()
-        return text
+        b = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
+        ctx = b.new_context(viewport={"width": 1280, "height": 1800}, locale="en-US",
+                            timezone_id="UTC", user_agent=UA)
+        pg = ctx.new_page()
+        try:
+            pg.goto(URL, wait_until="domcontentloaded", timeout=60000)
+            try:
+                pg.wait_for_load_state("networkidle", timeout=30000)
+            except Exception:
+                pass
+            for _ in range(6):  # scroll so lazy-loaded sections render
+                pg.mouse.wheel(0, 700)
+                pg.wait_for_timeout(700)
+            pg.wait_for_function(
+                "document.body && document.body.innerText.toLowerCase().includes('highest ever')",
+                timeout=45000)
+            text = pg.inner_text("body")
+            b.close()
+            return text
+        except Exception as e:
+            print("FETCH FAILED:", type(e).__name__)
+            print("URL:", pg.url)
+            print("TITLE:", pg.title())
+            try:
+                print("---- page text (first 2000 chars) ----")
+                print(pg.inner_text("body")[:2000])
+            except Exception:
+                pass
+            pg.screenshot(path="debug.png", full_page=True)
+            open("debug.html", "w", encoding="utf-8").write(pg.content())
+            b.close()
+            sys.exit(1)
 
 
 def main():
@@ -60,13 +86,15 @@ def main():
         old = json.load(open(OUT))
     except Exception:
         old = {}
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if all(old.get(k) == new[k] for k in KEYS):
-        print("No change:", new)
-        return
-    new["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        new["updated"] = old.get("updated", now)
+        print("Numbers unchanged:", new)
+    else:
+        new["updated"] = now
+        print("Numbers changed:", new)
+    new["checked"] = now  # proves the daily job ran, even when the numbers did not move
     json.dump(new, open(OUT, "w"), indent=2)
-    print("Updated:", new)
-
 
 if __name__ == "__main__":
     main()

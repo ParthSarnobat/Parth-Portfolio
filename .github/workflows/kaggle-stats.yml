@@ -22,6 +22,15 @@ jobs:
           playwright install --with-deps chromium
       - name: Fetch Kaggle stats
         run: python scripts/fetch_kaggle.py
+      - name: Save debug files
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-debug
+          path: |
+            debug.png
+            debug.html
+          if-no-files-found: ignore
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain kaggle-stats.json)" ]; then
