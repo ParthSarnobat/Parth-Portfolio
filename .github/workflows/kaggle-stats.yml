@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install tools
-        run: pip install kaggle pandas
+        run: pip install kaggle six pandas
       - name: Fetch Kaggle stats from Meta Kaggle
         env:
           KAGGLE_API_TOKEN: ${{ secrets.PORTFOLIO_UPDATION }}
