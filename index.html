@@ -108,7 +108,7 @@ footer h2{color:var(--tx)}
 <p class="sub">Competing in ML and data science challenges, and sharing the work as notebooks.</p>
 <div class="k">
 <div class="kc"><b id="kt">Expert</b><span>Kaggle Notebooks tier</span></div>
-<div class="kc"><b id="kr">#1,218</b><span id="krs">Current Notebooks rank of 56,948</span></div>
+<div class="kc"><b id="kr">#1,218</b><span id="krs">Current Notebooks rank</span></div>
 <div class="kc"><b id="kh">#1,197</b><span>Highest rank ever</span></div>
 <div class="kc"><b id="km">8</b><span>Kaggle medals</span></div>
 </div>
@@ -208,10 +208,10 @@ document.getElementById("sk").innerHTML=["Python","SQL","RAG","LLMs","LangChain"
 // live kaggle stats (kaggle-stats.json is refreshed daily by a GitHub Action)
 (async()=>{try{const r=await fetch("kaggle-stats.json",{cache:"no-store"});if(!r.ok)return;const d=await r.json(),$=i=>document.getElementById(i),f=n=>Number(n).toLocaleString("en-US");
 if(d.tier)$("kt").textContent=d.tier;
-if(d.current_rank){$("kr").textContent="#"+f(d.current_rank);$("krs").textContent="Current Notebooks rank"+(d.total_users?" of "+f(d.total_users):"")}
+if(d.current_rank)$("kr").textContent="#"+f(d.current_rank);
 if(d.highest_rank)$("kh").textContent="#"+f(d.highest_rank);
 if(d.medals!=null)$("km").textContent=d.medals;
-if(d.updated)$("kupd").textContent="Stats refresh daily. Last updated "+new Date(d.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){}})();
+if(d.checked||d.updated)$("kupd").textContent="Stats refresh daily. Last checked "+new Date(d.checked||d.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){}})();
 // typing roles
 const R=["AI Agent Builder","Multi-Agent LLM Systems","RAG & GenAI Engineer","Kaggle Notebooks Expert"],re=document.getElementById("role"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(rm){re.textContent=R[0]}else{let i=0,j=0,d=0;(function tick(){const w=R[i];j+=d?-1:1;re.textContent=w.slice(0,j);let t=d?35:70;if(!d&&j===w.length){d=1;t=1400}else if(d&&j===0){d=0;i=(i+1)%R.length;t=300}setTimeout(tick,t)})()}
