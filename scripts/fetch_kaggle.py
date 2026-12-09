@@ -1,91 +1,81 @@
-"""Reads the Notebooks card from the public Kaggle profile and saves kaggle-stats.json.
+"""Reads your Notebooks stats from Kaggle's official Meta Kaggle dataset and saves kaggle-stats.json.
 If anything fails, the old JSON is left untouched and the job fails (GitHub emails you)."""
-import json, re, sys
+import json, os, subprocess, sys
 from datetime import datetime, timezone
 
-URL = "https://www.kaggle.com/parthsarnobat"
+import pandas as pd
+
+USERNAME = "parthsarnobat"
 OUT = "kaggle-stats.json"
+DATA = "data"
+DATASET = "kaggle/meta-kaggle"
 KEYS = ("tier", "medals", "current_rank", "total_users", "highest_rank")
+TIERS = {0: "Novice", 1: "Contributor", 2: "Expert", 3: "Master", 4: "Grandmaster"}
+NOTEBOOK_TYPES = ("Scripts", "Notebooks")  # Meta Kaggle may use either name
 
 
-def num(s):
-    return int(s.replace(",", ""))
+def setup_auth():
+    """Accepts a new-style token, a kaggle.json pasted as JSON, or an old 32-character key."""
+    t = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    if t.startswith("{"):
+        d = json.loads(t)
+        os.environ["KAGGLE_USERNAME"], os.environ["KAGGLE_KEY"] = d["username"], d["key"]
+        os.environ.pop("KAGGLE_API_TOKEN", None)
+    elif t and not t.startswith("KGAT_"):
+        os.environ["KAGGLE_USERNAME"], os.environ["KAGGLE_KEY"] = USERNAME, t
+        os.environ.pop("KAGGLE_API_TOKEN", None)
 
 
-def parse(text):
-    i = text.find("Kaggle Achievements")
-    seg = text[i:] if i >= 0 else text
-    m = re.search(
-        r"Notebooks\s+(Novice|Contributor|Expert|Master|Grandmaster)\b(.*?)"
-        r"(?=\n\s*(?:Competitions|Datasets|Discussion|Scripts)\b|\Z)",
-        seg, re.S)
-    if not m:
-        raise ValueError("Notebooks card not found")
-    tier, block = m.group(1), m.group(2)
-    mm = re.search(r"Medals(.*?)Rank", block, re.S)
-    medals = sum(int(x) for x in re.findall(r"\d+", mm.group(1))) if mm else 0
-    r = re.search(r"Rank\s*([\d,]+)\s*of\s*([\d,]+)", block)
-    h = re.search(r"([\d,]+)\s*highest\s*ever", block, re.I)
-    if not (r and h):
-        raise ValueError("Rank numbers not found")
-    return {"tier": tier, "medals": medals, "current_rank": num(r.group(1)),
-            "total_users": num(r.group(2)), "highest_rank": num(h.group(1))}
+def download(fname):
+    os.makedirs(DATA, exist_ok=True)
+    subprocess.run(["kaggle", "datasets", "download", "-d", DATASET, "-f", fname,
+                    "-p", DATA, "--unzip", "--force"], check=True)
 
 
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+def find_user_id(old):
+    if old.get("user_id"):
+        return int(old["user_id"])
+    download("Users.csv")
+    for ch in pd.read_csv(os.path.join(DATA, "Users.csv"), usecols=["Id", "UserName"], chunksize=500000):
+        m = ch[ch["UserName"].astype(str).str.lower() == USERNAME]
+        if len(m):
+            return int(m.iloc[0]["Id"])
+    raise ValueError("User not found in Users.csv")
 
 
-def fetch_text():
-    from playwright.sync_api import sync_playwright # type: ignore
-    with sync_playwright() as p:
-        b = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
-        ctx = b.new_context(viewport={"width": 1280, "height": 1800}, locale="en-US",
-                            timezone_id="UTC", user_agent=UA)
-        pg = ctx.new_page()
-        try:
-            pg.goto(URL, wait_until="domcontentloaded", timeout=60000)
-            try:
-                pg.wait_for_load_state("networkidle", timeout=30000)
-            except Exception:
-                pass
-            for _ in range(6):  # scroll so lazy-loaded sections render
-                pg.mouse.wheel(0, 700)
-                pg.wait_for_timeout(700)
-            pg.wait_for_function(
-                "document.body && document.body.innerText.toLowerCase().includes('highest ever')",
-                timeout=45000)
-            text = pg.inner_text("body")
-            b.close()
-            return text
-        except Exception as e:
-            print("FETCH FAILED:", type(e).__name__)
-            print("URL:", pg.url)
-            print("TITLE:", pg.title())
-            try:
-                print("---- page text (first 2000 chars) ----")
-                print(pg.inner_text("body")[:2000])
-            except Exception:
-                pass
-            pg.screenshot(path="debug.png", full_page=True)
-            open("debug.html", "w", encoding="utf-8").write(pg.content())
-            b.close()
-            sys.exit(1)
+def read_achievements(uid):
+    download("UserAchievements.csv")
+    cols = ["UserId", "AchievementType", "Tier", "CurrentRanking", "HighestRanking",
+            "TotalGold", "TotalSilver", "TotalBronze"]
+    mine, ranked = [], {}
+    for ch in pd.read_csv(os.path.join(DATA, "UserAchievements.csv"), usecols=cols, chunksize=500000):
+        mine.append(ch[ch["UserId"] == uid])
+        for t, n in ch[ch["CurrentRanking"].notna()].groupby("AchievementType").size().items():
+            ranked[t] = ranked.get(t, 0) + int(n)
+    return pd.concat(mine), ranked
 
 
 def main():
-    text = fetch_text()
-    try:
-        new = parse(text)
-    except Exception as e:
-        print("PARSE FAILED:", e)
-        print("---- page text (first 3000 chars) ----")
-        print(text[:3000])
-        sys.exit(1)
+    setup_auth()
     try:
         old = json.load(open(OUT))
     except Exception:
         old = {}
+    uid = find_user_id(old)
+    rows, ranked = read_achievements(uid)
+    print("User id:", uid)
+    print("Your rows in UserAchievements:\n", rows.to_string())
+    print("Ranked users per type:", ranked)
+    r = rows[rows["AchievementType"].isin(NOTEBOOK_TYPES)]
+    if r.empty or pd.isna(r.iloc[0]["CurrentRanking"]) or pd.isna(r.iloc[0]["HighestRanking"]):
+        print("FAILED: no Notebooks row with ranks found. Compare the rows above with your profile.")
+        sys.exit(1)
+    r = r.iloc[0]
+    new = {"tier": TIERS.get(int(r["Tier"]), str(r["Tier"])),
+           "medals": int(r["TotalGold"] + r["TotalSilver"] + r["TotalBronze"]),
+           "current_rank": int(r["CurrentRanking"]),
+           "total_users": ranked.get(r["AchievementType"], old.get("total_users", 0)),
+           "highest_rank": int(r["HighestRanking"]), "user_id": uid}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if all(old.get(k) == new[k] for k in KEYS):
         new["updated"] = old.get("updated", now)
@@ -93,8 +83,9 @@ def main():
     else:
         new["updated"] = now
         print("Numbers changed:", new)
-    new["checked"] = now  # proves the daily job ran, even when the numbers did not move
+    new["checked"] = now
     json.dump(new, open(OUT, "w"), indent=2)
+
 
 if __name__ == "__main__":
     main()

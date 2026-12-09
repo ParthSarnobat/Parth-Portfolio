@@ -2,7 +2,7 @@ name: Update Kaggle stats
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 01:00 UTC daily, one hour after Kaggle's 00:00 UTC refresh
+    - cron: "0 1 * * *"   # 01:00 UTC daily
   workflow_dispatch:       # lets you run it by hand from the Actions tab
 
 permissions:
@@ -16,21 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install browser
-        run: |
-          pip install playwright
-          playwright install --with-deps chromium
-      - name: Fetch Kaggle stats
+      - name: Install tools
+        run: pip install kaggle pandas
+      - name: Fetch Kaggle stats from Meta Kaggle
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.PORTFOLIO_UPDATION }}
         run: python scripts/fetch_kaggle.py
-      - name: Save debug files
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kaggle-debug
-          path: |
-            debug.png
-            debug.html
-          if-no-files-found: ignore
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain kaggle-stats.json)" ]; then
